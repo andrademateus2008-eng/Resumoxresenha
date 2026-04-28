@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESUMO × RESENHA — Decodificado</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00f5ff;
+    --magenta: #ff00aa;
+    --yellow: #ffe600;
+    --bg: #020810;
+    --surface: #060e1c;
+    --grid: rgba(0,245,255,0.04);
+    --text: #c8e8ff;
+    --dim: #4a7a9b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SCANLINES */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* FLOATING PARTICLES */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: float-up linear infinite;
+    opacity: 0;
+  }
+  @keyframes float-up {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+  }
+
+  /* HERO */
+  header {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .glitch-wrap {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2.5rem, 8vw, 7rem);
+    font-weight: 900;
+    color: var(--cyan);
+    text-shadow:
+      0 0 20px var(--cyan),
+      0 0 60px rgba(0,245,255,0.4);
+    letter-spacing: 0.05em;
+    animation: flicker 6s infinite;
+    line-height: 1.1;
+  }
+  .hero-title span {
+    color: var(--magenta);
+    text-shadow:
+      0 0 20px var(--magenta),
+      0 0 60px rgba(255,0,170,0.4);
+  }
+
+  @keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: 0.7; }
+    97% { opacity: 1; }
+    98% { opacity: 0.5; }
+    99% { opacity: 1; }
+  }
+
+  .hero-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    color: var(--dim);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    animation: type-in 1.5s steps(40) 0.5s both;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--cyan);
+  }
+  @keyframes type-in {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: ' ↓';
+    color: var(--cyan);
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--magenta);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-tag::before {
+    content: '//';
+    color: var(--cyan);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+  }
+  .section-title .hl {
+    color: var(--cyan);
+    text-shadow: 0 0 20px rgba(0,245,255,0.5);
+  }
+
+  /* DEFINITION CARDS */
+  .def-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 4rem;
+    background: var(--cyan);
+    border: 1px solid var(--cyan);
+    box-shadow: 0 0 40px rgba(0,245,255,0.1);
+  }
+  @media(max-width: 700px) { .def-grid { grid-template-columns: 1fr; } }
+
+  .def-card {
+    background: var(--surface);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .def-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation: scan 3s linear infinite;
+  }
+  .def-card:last-child::before {
+    background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+    animation-delay: 1.5s;
+  }
+  @keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .def-card-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  .def-card:last-child .def-card-label { color: var(--magenta); }
+
+  .def-card h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 0 30px rgba(0,245,255,0.3);
+  }
+  .def-card:last-child h2 { text-shadow: 0 0 30px rgba(255,0,170,0.3); }
+
+  .def-card p {
+    font-size: 1rem;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  /* DIFFERENCE TABLE */
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0 4rem;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .diff-table thead tr {
+    background: rgba(0,245,255,0.06);
+  }
+  .diff-table th {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--cyan);
+    color: var(--cyan);
+  }
+  .diff-table th:first-child { color: var(--dim); }
+
+  .diff-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(0,245,255,0.08);
+    font-size: 1rem;
+    vertical-align: top;
+  }
+  .diff-table tr:hover td {
+    background: rgba(0,245,255,0.03);
+  }
+  .diff-table td:first-child {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .diff-table .col-r { color: var(--cyan); }
+  .diff-table .col-re { color: var(--magenta); }
+
+  /* CHARACTERISTICS */
+  .char-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  @media(max-width: 700px) { .char-grid { grid-template-columns: 1fr; } }
+
+  .char-block {
+    border: 1px solid;
+    padding: 2rem;
+    position: relative;
+  }
+  .char-block.resumo { border-color: rgba(0,245,255,0.3); background: rgba(0,245,255,0.03); }
+  .char-block.resenha { border-color: rgba(255,0,170,0.3); background: rgba(255,0,170,0.03); }
+
+  .char-block h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+  .char-block.resumo h3 { color: var(--cyan); }
+  .char-block.resenha h3 { color: var(--magenta); }
+
+  .char-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .char-list li {
+    font-size: 0.95rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    color: var(--text);
+  }
+  .char-list li::before {
+    content: '▸';
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .char-block.resumo .char-list li::before { color: var(--cyan); }
+  .char-block.resenha .char-list li::before { color: var(--magenta); }
+
+  /* EXAMPLES */
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .example-card {
+    background: var(--surface);
+    border: 1px solid rgba(0,245,255,0.12);
+    padding: 1.8rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .example-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(0,245,255,0.1);
+  }
+  .example-card.resenha-ex {
+    border-color: rgba(255,0,170,0.12);
+  }
+  .example-card.resenha-ex:hover {
+    border-color: var(--magenta);
+    box-shadow: 0 0 30px rgba(255,0,170,0.1);
+  }
+
+  .ex-type {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .resumo-ex .ex-type { color: var(--cyan); }
+  .resenha-ex .ex-type { color: var(--magenta); }
+
+  .ex-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.6rem;
+  }
+  .ex-desc {
+    font-size: 0.9rem;
+    color: var(--dim);
+    line-height: 1.6;
+  }
+
+  /* DIVIDER */
+  .cyber-divider {
+    position: relative;
+    z-index: 10;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+    margin: 0 2rem;
+    opacity: 0.4;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 3rem 2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+  }
+  footer span { color: var(--cyan); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(2,8,16,0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,245,255,0.1);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  @media(max-width: 600px) { .nav-links { display: none; } }
+
+  /* CORNER DECOR */
+  .corner-deco {
+    position: absolute;
+    width: 30px; height: 30px;
+    pointer-events: none;
+  }
+  .corner-deco.tl { top: 0; left: 0; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }
+  .corner-deco.br { bottom: 0; right: 0; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); }
+
+  /* GLOW LINE */
+  .glow-line {
+    height: 1px;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+    margin: 0.5rem 0 2rem;
+    width: 60px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-left: 3px solid var(--yellow);
+    background: rgba(255,230,0,0.04);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .highlight-box strong {
+    color: var(--yellow);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LEXICON::PT</div>
+  <ul class="nav-links">
+    <li><a href="#definicoes">Definições</a></li>
+    <li><a href="#diferencas">Diferenças</a></li>
+    <li><a href="#exemplos">Exemplos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="glitch-wrap">
+    <h1 class="hero-title">RESUMO<br><span>×</span><br>RESENHA</h1>
+  </div>
+  <p class="hero-sub">// decodificando os textos acadêmicos //</p>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<div class="cyber-divider"></div>
+
+<!-- DEFINIÇÕES -->
+<section id="definicoes">
+  <div class="fade-in">
+    <p class="section-tag">módulo_01</p>
+    <h2 class="section-title">O que são<br>esses <span class="hl">textos?</span></h2>
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="corner-deco tl"></div>
+        <div class="def-card-label">tipo_01</div>
+        <h2>RESUMO</h2>
+        <p>
+          O resumo é uma síntese fiel e objetiva de um texto original. Seu objetivo é condensar as ideias principais do autor sem adicionar opiniões, julgamentos ou interpretações pessoais. É como uma versão comprimida do original — menor, mas com a mesma essência.
+        </p>
+      </div>
+      <div class="def-card">
+        <div class="corner-deco br"></div>
+        <div class="def-card-label">tipo_02</div>
+        <h2>RESENHA</h2>
+        <p>
+          A resenha vai além da síntese: ela descreve, analisa e avalia criticamente uma obra — livro, filme, álbum, artigo. Quem resenha apresenta um ponto de vista fundamentado, emitindo julgamentos sobre qualidade, relevância e contribuição da obra.
+        </p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>⚡ REGRA FUNDAMENTAL</strong>
+      No resumo, a voz é do autor original. Na resenha, a voz é do resenhista — com embasamento crítico.
+    </div>
+  </div>
+</section>
+
+<div class="cyber-divider"></div>
+
+<!-- DIFERENÇAS -->
+<section id="diferencas">
+  <div class="fade-in">
+    <p class="section-tag">módulo_02</p>
+    <h2 class="section-title">As <span class="hl">diferenças</span><br>fundamentais</h2>
+
+    <table class="diff-table">
+      <thead>
+        <tr>
+          <th>parâmetro</th>
+          <th>RESUMO</th>
+          <th>RESENHA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>objetivo</td>
+          <td class="col-r">Sintetizar o conteúdo original</td>
+          <td class="col-re">Descrever, analisar e avaliar</td>
+        </tr>
+        <tr>
+          <td>opinião</td>
+          <td class="col-r">Proibida — texto neutro</td>
+          <td class="col-re">Obrigatória — é o ponto central</td>
+        </tr>
+        <tr>
+          <td>tamanho</td>
+          <td class="col-r">Menor que o original</td>
+          <td class="col-re">Variável; inclui análise e contexto</td>
+        </tr>
+        <tr>
+          <td>linguagem</td>
+          <td class="col-r">Objetiva, impessoal</td>
+          <td class="col-re">Argumentativa, crítica, pessoal</td>
+        </tr>
+        <tr>
+          <td>fidelidade</td>
+          <td class="col-r">Segue rigorosamente o original</td>
+          <td class="col-re">Pode ir além do texto analisado</td>
+        </tr>
+        <tr>
+          <td>embasamento</td>
+          <td class="col-r">Apenas o texto-fonte</td>
+          <td class="col-re">Fontes externas para contextualizar</td>
+        </tr>
+        <tr>
+          <td>uso típico</td>
+          <td class="col-r">Estudos, fichamentos, provas</td>
+          <td class="col-re">Crítica literária, jornalismo, academia</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="char-grid">
+      <div class="char-block resumo">
+        <h3>// RESUMO — características</h3>
+        <ul class="char-list">
+          <li>Mantém a ordem e estrutura do original</li>
+          <li>Usa as principais ideias sem paráfrases distorcidas</li>
+          <li>Elimina exemplos secundários e repetições</li>
+          <li>Verbo na 3ª pessoa e voz passiva são comuns</li>
+          <li>Não inclui conclusões próprias do autor do resumo</li>
+          <li>Pode ser indicativo (anuncia o tema) ou informativo (apresenta o conteúdo)</li>
+        </ul>
+      </div>
+      <div class="char-block resenha">
+        <h3>// RESENHA — características</h3>
+        <ul class="char-list">
+          <li>Apresenta a obra e seu contexto de produção</li>
+          <li>Resume brevemente o conteúdo (mas não é o foco)</li>
+          <li>Analisa a estrutura, o estilo e as ideias da obra</li>
+          <li>Emite julgamento de valor com argumentação</li>
+          <li>Indica para qual público a obra é recomendada</li>
+          <li>Pode ser descritiva (sem avaliação) ou crítica (com avaliação)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cyber-divider"></div>
+
+<!-- EXEMPLOS -->
+<section id="exemplos">
+  <div class="fade-in">
+    <p class="section-tag">módulo_03</p>
+    <h2 class="section-title">Exemplos <span class="hl">conhecidos</span></h2>
+    <p style="color:var(--dim); margin-bottom: 2.5rem; font-size: 1rem;">Obras famosas que são frequentemente objeto de resumos e resenhas na cultura e na academia.</p>
+
+    <div class="examples-grid">
+      <div class="example-card resumo-ex">
+        <div class="ex-type">resumo clássico</div>
+        <div class="ex-title">Dom Casmurro — Machado de Assis</div>
+        <div class="ex-desc">Resumos escolares narram a história de Bentinho e Capitu, a suspeita de traição e o olhar ciumento do narrador — sem questionar se Capitu traiu ou não.</div>
+      </div>
+      <div class="example-card resumo-ex">
+        <div class="ex-type">resumo acadêmico</div>
+        <div class="ex-title">O Pequeno Príncipe — Antoine de Saint-Exupéry</div>
+        <div class="ex-desc">Resumos apresentam a jornada do pequeno príncipe pelos planetas e sua chegada à Terra, destacando os personagens e os temas da amizade e do essencial.</div>
+      </div>
+      <div class="example-card resumo-ex">
+        <div class="ex-type">resumo científico</div>
+        <div class="ex-title">Abstract — artigos da Nature</div>
+        <div class="ex-desc">O abstract é um resumo informativo padrão em publicações científicas: apresenta hipótese, metodologia, resultados e conclusão sem qualquer julgamento externo.</div>
+      </div>
+      <div class="example-card resenha-ex">
+        <div class="ex-type">resenha literária</div>
+        <div class="ex-title">Sapiens — Yuval Noah Harari</div>
+        <div class="ex-desc">Críticos avaliaram a audácia narrativa de Harari, elogiando a acessibilidade e questionando simplificações históricas, recomendando o livro ao grande público.</div>
+      </div>
+      <div class="example-card resenha-ex">
+        <div class="ex-type">resenha cinematográfica</div>
+        <div class="ex-title">2001: Uma Odisseia no Espaço — Kubrick</div>
+        <div class="ex-desc">Resenhas analisam o ritmo lento como intencional, discutem o simbolismo do monolito e avaliam o impacto revolucionário do filme para a ficção científica.</div>
+      </div>
+      <div class="example-card resenha-ex">
+        <div class="ex-type">resenha musical</div>
+        <div class="ex-title">Thriller — Michael Jackson</div>
+        <div class="ex-desc">Críticos musicais resenharam o álbum comparando com a obra anterior de Jackson, avaliando a produção de Quincy Jones e seu impacto cultural duradouro.</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>💡 DICA PRÁTICA</strong>
+      Se alguém pede um resumo do filme, você conta o que acontece. Se pede uma resenha, você conta o que acontece <em style="color:var(--yellow)">e</em> diz se vale a pena assistir — e por quê.
+    </div>
+  </div>
+</section>
+
+<div class="cyber-divider"></div>
+
+<footer>
+  <p>SISTEMA LEXICON // PT-BR &nbsp;|&nbsp; <span>RESUMO × RESENHA</span> &nbsp;|&nbsp; MÓDULO EDUCACIONAL</p>
+</footer>
+
+<script>
+  // PARTICLES
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 14) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+    if (Math.random() > 0.5) p.style.background = '#ff00aa';
+    container.appendChild(p);
+  }
+
+  // SCROLL FADE IN
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
